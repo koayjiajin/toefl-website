@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examinator - TOEFL Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==================== RESET ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ==================== NAVBAR ==================== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #4A3AFF;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: #FF6B35;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            font-weight: 500;
+            color: #555;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #4A3AFF;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-login {
+            padding: 10px 22px;
+            border: 2px solid #4A3AFF;
+            border-radius: 8px;
+            color: #4A3AFF;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .btn-login:hover {
+            background: #4A3AFF;
+            color: white;
+        }
+
+        .btn-signup {
+            padding: 10px 22px;
+            background: #4A3AFF;
+            border: 2px solid #4A3AFF;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-signup:hover {
+            background: #3929cc;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            padding: 160px 60px 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #e0e7ff 100%);
+            min-height: 100vh;
+            gap: 60px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(74, 58, 255, 0.1);
+            color: #4A3AFF;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #1a1a2e;
+        }
+
+        .hero h1 .highlight {
+            color: #4A3AFF;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            padding: 16px 35px;
+            background: #4A3AFF;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: #3929cc;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(74, 58, 255, 0.3);
+        }
+
+        .btn-secondary {
+            padding: 16px 35px;
+            background: white;
+            color: #333;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            border-color: #4A3AFF;
+            color: #4A3AFF;
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 45px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat h3 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #4A3AFF;
+        }
+
+        .stat p {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 0;
+        }
+
+        .hero-image {
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .hero-image-box {
+            width: 500px;
+            height: 400px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mock-test-card {
+            width: 100%;
+            background: #f8f7ff;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 15px;
+        }
+
+        .mock-test-card h4 {
+            color: #4A3AFF;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #4A3AFF, #7c6fff);
+        }
+
+        .score-display {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .score-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8f7ff;
+            border-radius: 12px;
+            width: 100px;
+        }
+
+        .score-item .score-num {
+            font-size: 24px;
+            font-weight: 800;
+            color: #4A3AFF;
+        }
+
+        .score-item .score-label {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-badge.badge-1 {
+            top: -20px;
+            right: -20px;
+            color: #4A3AFF;
+        }
+
+        .floating-badge.badge-2 {
+            bottom: -20px;
+            left: -20px;
+            color: #FF6B35;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ==================== FEATURES SECTION ==================== */
+        .features {
+            padding: 100px 60px;
+            background: white;
+            text-align: center;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(74, 58, 255, 0.1);
+            color: #4A3AFF;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: #888;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            padding: 40px 30px;
+            border-radius: 16px;
+            background: #fafafa;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            border-color: #4A3AFF;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon.purple {
+            background: rgba(74, 58, 255, 0.1);
+            color: #4A3AFF;
+        }
+
+        .feature-icon.orange {
+            background: rgba(255, 107, 53, 0.1);
+            color: #FF6B35;
+        }
+
+        .feature-icon.green {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+
+        .feature-icon.blue {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+
+        .feature-icon.pink {
+            background: rgba(236, 72, 153, 0.1);
+            color: #ec4899;
+        }
+
+        .feature-icon.yellow {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a1a2e;
+        }
+
+        .feature-card p {
+            font-size: 15px;
+            color: #888;
+            line-height: 1.7;
+        }
+
+        /* ==================== TEST SECTIONS ==================== */
+        .test-sections {
+            padding: 100px 60px;
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #e0e7ff 100%);
+            text-align: center;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .test-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border-color: #4A3AFF;
+        }
+
+        .test-card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+        }
+
+        .test-card-icon.reading {
+            background: rgba(74, 58, 255, 0.1);
+            color: #4A3AFF;
+        }
+
+        .test-card-icon.listening {
+            background: rgba(255, 107, 53, 0.1);
+            color: #FF6B35;
+        }
+
+        .test-card-icon.speaking {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+
+        .test-card-icon.writing {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+
+        .test-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1a1a2e;
+        }
+
+        .test-card p {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .test-card .question-count {
+            font-size: 13px;
+            color: #4A3AFF;
+            font-weight: 600;
+            background: rgba(74, 58, 255, 0.08);
+            padding: 6px 14px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        /* ==================== HOW IT WORKS ==================== */
+        .how-it-works {
+            padding: 100px 60px;
+            background: white;
+            text-align: center;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #4A3AFF;
+            color: white;
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            font-size: 15px;
+            color: #888;
+        }
+
+        /* ==================== PRICING SECTION ==================== */
+        .pricing {
+            padding: 100px 60px;
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #e0e7ff 100%);
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card.popular {
+            border-color: #4A3AFF;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4A3AFF;
+            color: white;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .pricing-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .pricing-card .price {
+            font-size: 48px;
+            font-weight: 800;
+            color: #4A3AFF;
+            margin-bottom: 5px;
+        }
+
+        .pricing-card .price span {
+            font-size: 16px;
+            color: #888;
+            font-weight: 400;
+        }
+
+        .pricing-card .price-desc {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 25px;
+        }
+
+        .pricing-features {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features li {
+            padding: 8px 0;
+            font-size: 15px;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pricing-features li i {
+            color: #10b981;
+            font-size: 14px;
+        }
+
+        .pricing-features li.disabled {
+            color: #ccc;
+        }
+
+        .pricing-features li.disabled i {
+            color: #ccc;
+        }
+
+        .btn-pricing {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-pricing.outlined {
+            background: transparent;
+            border: 2px solid #4A3AFF;
+            color: #4A3AFF;
+        }
+
+        .btn-pricing.outlined:hover {
+            background: #4A3AFF;
+            color: white;
+        }
+
+        .btn-pricing.filled {
+            background: #4A3AFF;
+            border: 2px solid #4A3AFF;
+            color: white;
+        }
+
+        .btn-pricing.filled:hover {
+            background: #3929cc;
+        }
+
+        /* ==================== TESTIMONIALS ==================== */
+        .testimonials {
+            padding: 100px 60px;
+            background: white;
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: #fafafa;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: left;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        .stars {
+            color: #f59e0b;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .testimonial-card p {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #4A3AFF;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .author-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .author-info span {
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* ==================== FAQ SECTION ==================== */
+        .faq {
+            padding: 100px 60px;
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #e0e7ff 100%);
+            text-align: center;
+        }
+
+        .faq-container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a2e;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            color: #4A3AFF;
+        }
+
+        .faq-question i {
+            transition: transform 0.3s;
+            font-size: 14px;
+        }
+
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-answer p {
+            padding-bottom: 20px;
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* ==================== CTA SECTION ==================== */
+        .cta {
+            padding: 100px 60px;
+            background: #4A3AFF;
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 35px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-cta {
+            padding: 16px 40px;
+            background: white;
+            color: #4A3AFF;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 60px 60px 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.7;
+        }
+
+        .footer-col h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #4A3AFF;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: #4A3AFF;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+                padding: 130px 30px 60px;
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-image-box {
+                width: 100%;
+                max-width: 500px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .test-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links, .nav-buttons {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-container {
+                flex-direction: column;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .cta h2 {
+                font-size: 30px;
+            }
+
+            .hero, .features, .test-sections,
+            .how-it-works, .pricing, .testimonials,
+            .faq, .cta {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            footer {
+                padding: 40px 20px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            Exam<span>inator</span>
+        </div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#sections">Test Sections</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#faq">FAQ</a>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn-login">Log In</button>
+            <button class="btn-signup">Sign Up Free</button>
+        </div>
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">🎯 #1 TOEFL Prep Platform</div>
+            <h1>Ace Your <span class="highlight">TOEFL</span> Exam With Confidence</h1>
+            <p>Practice with realistic TOEFL mock tests, get AI-powered feedback, and track your progress. Join thousands of students who scored 100+ on their TOEFL exam.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary">
+                    Start Free Practice <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-secondary">
+                    <i class="fas fa-play-circle"></i> Watch Demo
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3>50K+</h3>
+                    <p>Students</p>
+                </div>
+                <div class="stat">
+                    <h3>100+</h3>
+                    <p>Practice Tests</p>
+                </div>
+                <div class="stat">
+                    <h3>95%</h3>
+                    <p>Success Rate</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-image-box">
+                <div class="mock-test-card">
+                    <h4>📝 TOEFL Mock Test #1</h4>
+                    <p style="font-size:13px; color:#888;">Progress: 75% Complete</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                </div>
+                <div class="score-display">
+                    <div class="score-item">
+                        <div class="score-num">28</div>
+                        <div class="score-label">Reading</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-num">26</div>
+                        <div class="score-label">Listening</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-num">24</div>
+                        <div class="score-label">Speaking</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-num">27</div>
+                        <div class="score-label">Writing</div>
+                    </div>
+                </div>
+                <div class="floating-badge badge-1">
+                    ✅ Score: 105/120
+                </div>
+                <div class="floating-badge badge-2">
+                    🔥 3 Day Streak
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURES ========== -->
+    <section class="features" id="features">
+        <div class="section-badge">Why Choose Us</div>
+        <h2 class="section-title">Everything You Need to Succeed</h2>
+        <p class="section-subtitle">Our platform provides comprehensive TOEFL preparation tools designed to help you achieve your target score.</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon purple">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI-Powered Feedback</h3>
+                <p>Get instant, detailed feedback on your speaking and writing responses powered by advanced AI technology.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon orange">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>Realistic Mock Tests</h3>
+                <p>Practice with full-length TOEFL mock tests that simulate the real exam experience perfectly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon green">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Progress Tracking</h3>
+                <p>Monitor your improvement over time with detailed analytics and performance reports.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon blue">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Timed Practice</h3>
+                <p>Build your time management skills with timed sections that match the real TOEFL format.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon pink">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Study Materials</h3>
+                <p>Access comprehensive study guides, vocabulary lists, and tips from TOEFL experts.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon yellow">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Mobile Friendly</h3>
+                <p>Practice anywhere, anytime on any device. Our platform is fully responsive and mobile-optimized.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TEST SECTIONS ========== -->
+    <section class="test-sections" id="sections">
+        <div class="section-badge">TOEFL Sections</div>
+        <h2 class="section-title">Practice Every Section</h2>
+        <p class="section-subtitle">Master all four sections of the TOEFL iBT with our targeted practice materials.</p>
+        <div class="test-grid">
+            <div class="test-card">
+                <div class="test-card-icon reading">
+                    <i class="fas fa-book-reader"></i>
+                </div>
+                <h3>Reading</h3>
+                <p>Practice reading academic passages and answering comprehension questions.</p>
+                <span class="question-count">📄 30+ Practice Sets</span>
+            </div>
+            <div class="test-card">
+                <div class="test-card-icon listening">
+                    <i class="fas fa-headphones-alt"></i>
+                </div>
+                <h3>Listening</h3>
+                <p>Improve your listening skills with lectures, conversations and discussions.</p>
+                <span class="question-count">🎧 25+ Practice Sets</span>
+            </div>
+            <div class="test-card">
+                <div class="test-card-icon speaking">
+                    <i class="fas fa-microphone-alt"></i>
+                </div>
+                <h3>Speaking</h3>
+                <p>Record your responses and get AI feedback on pronunciation and fluency.</p>
+                <span class="question-count">🎤 40+ Tasks</span>
+            </div>
+            <div class="test-card">
+                <div class="test-card-icon writing">
+                    <i class="fas fa-pen-fancy"></i>
+                </div>
+                <h3>Writing</h3>
+                <p>Practice integrated and independent writing tasks with scoring feedback.</p>
+                <span class="question-count">✍️ 35+ Tasks</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="how-it-works">
+        <div class="section-badge">How It Works</div>
+        <h2 class="section-title">3 Simple Steps to Get Started</h2>
+        <p class="section-subtitle">Getting started with your TOEFL preparation is quick and easy.</p>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Create Account</h3>
+                <p>Sign up for free in seconds. No credit card required to start practicing.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Take Practice Tests</h3>
+                <p>Choose from mock tests, section practice, or focused skill exercises.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Track & Improve</h3>
+                <p>Review your scores, read feedback, and watch your progress grow.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRICING ========== -->
+    <section class="pricing" id="pricing">
+        <div class="section-badge">Pricing Plans</div>
+        <h2 class="section-title">Choose Your Plan</h2>
+        <p class="section-subtitle">Start free and upgrade anytime. All plans include access to core features.</p>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Free</h3>
+                <div class="price">\$0 <span>/month</span></div>
+                <p class="price-desc">Perfect for getting started</p>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check-circle"></i> 3 Mock Tests</li>
+                    <li><i class="fas fa-check-circle"></i> Basic Analytics</li>
+                    <li><i class="fas fa-check-circle"></i> Reading & Listening</li>
+                    <li class="disabled"><i class="fas fa-times-circle"></i> AI Speaking Feedback</li>
+                    <li class="disabled"><i class="fas fa-times-circle"></i> Writing Scoring</li>
+                    <li class="disabled"><i class="fas fa-times-circle"></i> Priority Support</li>
+                </ul>
+                <button class="btn-pricing outlined">Get Started</button>
+            </div>
+            <div class="pricing-card popular">
+                <div class="popular-tag">Most Popular</div>
+                <h3>Pro</h3>
+                <div class="price">\$19 <span>/month</span></div>
+                <p class="price-desc">Best for serious preparation</p>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check-circle"></i> Unlimited Mock Tests</li>
+                    <li><i class="fas fa-check-circle"></i> Advanced Analytics</li>
+                    <li><i class="fas fa-check-circle"></i> All 4 Sections</li>
+                    <li><i class="fas fa-check-circle"></i> AI Speaking Feedback</li>
+                    <li><i class="fas fa-check-circle"></i> Writing Scoring</li>
+                    <li class="disabled"><i class="fas fa-times-circle"></i> 1-on-1 Tutoring</li>
+                </ul>
+                <button class="btn-pricing filled">Get Started</button>
+            </div>
+            <div class="pricing-card">
+                <h3>Premium</h3>
+                <div class="price">\$49 <span>/month</span></div>
+                <p class="price-desc">Complete preparation package</p>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check-circle"></i> Everything in Pro</li>
+                    <li><i class="fas fa-check-circle"></i> 1-on-1 Tutoring</li>
+                    <li><i class="fas fa-check-circle"></i> Study Plan</li>
+                    <li><i class="fas fa-check-circle"></i> Score Guarantee</li>
+                    <li><i class="fas fa-check-circle"></i> Priority Support</li>
+                    <li><i class="fas fa-check-circle"></i> Certificate</li>
+                </ul>
+                <button class="btn-pricing outlined">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-badge">Testimonials</div>
+        <h2 class="section-title">What Our Students Say</h2>
+        <p class="section-subtitle">Join thousands of successful TOEFL test-takers who used our platform.</p>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"This platform helped me score 112 on my TOEFL! The AI feedback on speaking was incredibly helpful."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SK</div>
+                    <div class="author-info">
+                        <h4>Sarah Kim</h4>
+                        <span>Score: 112/120</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"The mock tests feel exactly like the real exam. I felt completely prepared on test day. Highly recommend!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MR</div>
+                    <div class="author-info">
+                        <h4>Marco Rodriguez</h4>
+                        <span>Score: 108/120</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"I improved my score from 85 to 105 in just 6 weeks! The progress tracking kept me motivated throughout."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AL</div>
+                    <div class="author-info">
+                        <h4>Aisha Latif</h4>
+                        <span>Score: 105/120</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="faq" id="faq">
+        <div class="section-badge">FAQ</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Got questions? We've got answers.</p>
+        <div class="faq-container">
+            <div class="faq-item active">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    What is the TOEFL iBT exam?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>The TOEFL iBT (Internet-Based Test) is a standardized test that measures your English language ability for academic purposes. It tests Reading, Listening, Speaking, and Writing skills and is accepted by 11,000+ universities worldwide.</p>
+                </div>
+            </div>
+            <div class="faq-item
